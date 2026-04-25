@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arnur's Blog</title>
+    <link rel="stylesheet" href="{% static 'styless.css' %}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="header-container">
+            <div class="logo">
+                <img src="{% static 'icons/kaznu.png' %}" alt="Logo" class="logo-img">
+            </div>
+            <nav class="nav-menu">
+                <a href="{% url 'index' %}">Басты бет</a>
+                <a href="{% url 'post_list' %}">Посттар</a>
+                <a href="{% url 'add_post' %}">Пост қосу</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

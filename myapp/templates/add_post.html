@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h2>Жаңа мақала жазу</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Жариялау</button>
+    </form>
+    <br>
+    <a href="{% url 'post_list' %}">Тізімге қайту</a>
+{% endblock %}

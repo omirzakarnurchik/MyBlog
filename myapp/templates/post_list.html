@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h2 class="title">Мақалалар тізімі</h2>
+        <div class="category-filter">
+            <a href="{% url 'post_list' %}" class="filter-btn">Барлығы</a>
+            {% for cat in categories %}
+                <a href="?category={{ cat.id }}" class="filter-btn">{{ cat.name }}</a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="posts-wrapper">
+        {% for post in posts %}
+            <div class="post-card {% if not post.image %}no-image{% endif %}">
+
+                {% if post.image %}
+                <div class="post-card-image">
+                    <img src="{{ post.image.url }}" alt="{{ post.title }}">
+                </div>
+                {% endif %}
+
+                <div class="post-card-info">
+                    <div class="meta-top">
+                        <span class="category-badge">{{ post.category.name }}</span>
+                        <span class="author-tag">👤 {{ post.author }}</span>
+                    </div>
+
+                    <div class="post-main-content">
+                        <h3 class="post-title">{{ post.title }}</h3>
+                        <p class="post-excerpt">{{ post.content|truncatewords:30 }}</p>
+                    </div>
+
+                    <div class="meta-bottom">
+                        <span class="date-tag">📅 {{ post.created_at|date:"d.m.Y" }}</span>
+                        <a href="{% url 'post_detail' post.pk %}" class="read-more">Толығырақ →</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p class="empty-msg">Әзірге мақалалар жарияланбаған.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
